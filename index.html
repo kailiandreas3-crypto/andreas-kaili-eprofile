@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The portfolio of Andreas Kaili, a Data Science student at Cyprus University of Technology.">
+  <title>Andreas Kaili | Data Science Student</title>
+  <style>
+    :root {
+      --ink: #17231f;
+      --muted: #64736c;
+      --paper: #f7f8f4;
+      --white: #fff;
+      --green: #196b50;
+      --green-dark: #124d3b;
+      --mint: #e4f1e9;
+      --line: #e2e8e2;
+      --shadow: 0 16px 40px rgba(23, 35, 31, .08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 248, 244, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 226, .8);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; text-decoration: none; letter-spacing: -.04em; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
+    .hero { padding: 88px 0 76px; display: grid; grid-template-columns: 1.5fr .8fr; align-items: center; gap: 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px;
+      border-radius: 999px; color: var(--green-dark); background: var(--mint);
+      font-size: .85rem; font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #40a879; }
+    h1 { margin: 18px 0 12px; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.02; letter-spacing: -.07em; }
+    .hero h1 span { color: var(--green); }
+    .lead { max-width: 650px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-block; padding: 12px 18px; border: 1px solid var(--green);
+      border-radius: 10px; color: white; background: var(--green); font-weight: 700;
+      text-decoration: none; transition: transform .2s, background .2s;
+    }
+    .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .button.secondary { color: var(--green); background: transparent; }
+    .button.secondary:hover { color: white; background: var(--green); }
+    .profile-card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); transform: rotate(2deg); }
+    .monogram {
+      width: 100%; aspect-ratio: 1 / .88; display: grid; place-items: center;
+      border-radius: 15px; color: var(--green-dark);
+      background: radial-gradient(circle at 75% 22%, rgba(255,255,255,.8) 0 8%, transparent 8.5%), linear-gradient(140deg, #d9eee1, #a5d5b9);
+      font-size: clamp(4rem, 10vw, 7rem); font-weight: 800; letter-spacing: -.1em;
+    }
+    .card-caption { margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
+    .card-caption strong { display: block; color: var(--ink); font-size: 1.1rem; }
+    section { padding: 64px 0; }
+    .section-heading { margin-bottom: 28px; }
+    .section-heading .label { color: var(--green); font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 5px 0 0; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.05em; }
+    .about-grid, .two-col { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel, .project, .skill-card, .timeline-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .panel p { margin: 0; color: var(--muted); }
+    .quick-facts { display: grid; gap: 12px; }
+    .fact { padding: 15px 17px; border-radius: 13px; background: var(--mint); }
+    .fact small { display: block; color: var(--muted); }
+    .fact strong { font-size: .98rem; }
+    .project-grid, .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { display: flex; flex-direction: column; min-height: 240px; }
+    .project-number { color: var(--green); font-size: .82rem; font-weight: 800; letter-spacing: .1em; }
+    .project h3, .skill-card h3, .timeline-card h3 { margin: 10px 0 8px; }
+    .project p, .timeline-card p { margin: 0; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
+    .tag { padding: 5px 10px; border-radius: 999px; color: var(--green-dark); background: var(--mint); font-size: .78rem; font-weight: 700; }
+    .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    .skill-card { padding: 20px; }
+    .skill-card h3 { margin-top: 0; font-size: 1rem; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .timeline-card + .timeline-card { margin-top: 14px; }
+    .timeline-card .meta { color: var(--green); font-size: .86rem; font-weight: 700; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px; border-radius: var(--radius); color: white; background: var(--green-dark); }
+    .contact-box h2 { margin-bottom: 7px; }
+    .contact-box p { margin: 0; color: #d3e6dc; }
+    .contact-box .button { flex-shrink: 0; color: var(--green-dark); background: white; border-color: white; }
+    .contact-box .button:hover { background: var(--mint); }
+    footer { padding: 28px 0; color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 18px; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
+      .nav-links { width: 100%; gap: 17px; overflow-x: auto; padding-bottom: 3px; }
+      .hero { grid-template-columns: 1fr; padding: 60px 0; gap: 30px; }
+      .profile-card { max-width: 310px; transform: none; }
+      .about-grid, .two-col, .project-grid, .skills-grid { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+      footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">Andreas Kaili</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <span class="eyebrow">Data Science Student · Cyprus</span>
+        <h1>Hi, I’m <span>Andreas.</span></h1>
+        <p class="lead">I’m studying Data Science at Cyprus University of Technology. I enjoy exploring how data can help answer questions, learning new things, and solving problems.</p>
+        <div class="actions">
+          <a class="button" href="#projects">Explore my projects</a>
+          <a class="button secondary" href="mailto:kailiandreas3@gmail.com">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Profile card">
+        <div class="monogram" aria-hidden="true">AK</div>
+        <p class="card-caption"><strong>Curious by nature.</strong>Interested in data, sport, mathematics, and the world around me.</p>
+      </aside>
+    </div>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-heading"><span class="label">A little about me</span><h2>Curiosity drives me.</h2></div>
+        <div class="about-grid">
+          <div class="panel"><p>I’m Andreas Kaili, a Data Science student at Cyprus University of Technology. I like learning new things and using analytical and problem-solving skills to understand how things work. Outside of my studies, I enjoy playing and watching football, geography, and spending time with friends.</p></div>
+          <div class="quick-facts">
+            <div class="fact"><small>Based in</small><strong>Kiti, Larnaca, Cyprus</strong></div>
+            <div class="fact"><small>Currently</small><strong>Studying Data Science</strong></div>
+            <div class="fact"><small>Interests</small><strong>Football · Geography · Learning</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-heading"><span class="label">Selected work</span><h2>Projects I’ve worked on.</h2></div>
+        <div class="project-grid">
+          <article class="project">
+            <span class="project-number">PROJECT 01 · ENGLISH</span>
+            <h3>Virtual Reality in Education</h3>
+            <p>Worked on an English project exploring the use of virtual reality in education. Our team gathered responses from 50 people using a questionnaire and presented the results.</p>
+            <div class="tag-row"><span class="tag">Questionnaire</span><span class="tag">Research</span><span class="tag">Presentation</span></div>
+          </article>
+          <article class="project">
+            <span class="project-number">PROJECT 02 · R LANGUAGE</span>
+            <h3>Football Attendance &amp; Team Performance</h3>
+            <p>Compared Omonia seasons to investigate whether a successful season, measured using points per game, was associated with higher match attendance.</p>
+            <div class="tag-row"><span class="tag">R</span><span class="tag">Data analysis</span><span class="tag">Football</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-heading"><span class="label">What I bring</span><h2>Skills and interests.</h2></div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3>Programming</h3><p>C++ · Java · R</p></article>
+          <article class="skill-card"><h3>Analytical</h3><p>Mathematics · Problem solving</p></article>
+          <article class="skill-card"><h3>Personal interests</h3><p>Football · Geography · Learning new things</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-heading"><span class="label">Education &amp; experience</span><h2>My background.</h2></div>
+        <div class="two-col">
+          <div>
+            <article class="timeline-card"><span class="meta">CURRENT STUDIES</span><h3>Cyprus University of Technology</h3><p>Studying Data Science.</p></article>
+            <article class="timeline-card"><span class="meta">QUALIFICATIONS</span><h3>High School Diploma</h3><p>IGCSE A* certificate · IELTS</p></article>
+          </div>
+          <div>
+            <article class="timeline-card"><span class="meta">WORK EXPERIENCE</span><h3>Waiter &amp; Barista</h3><p>Worked in waiter and barista roles, building experience in customer service and working with people.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div><span class="label" style="color:#a7dfc1">Say hello</span><h2>Let’s connect.</h2><p>I’m happy to connect about data, projects, or new opportunities.</p></div>
+          <a class="button" href="mailto:kailiandreas3@gmail.com">Email Andreas</a>
+        </div>
+        <div class="panel" style="margin-top:16px"><p>Email: <a href="mailto:kailiandreas3@gmail.com">kailiandreas3@gmail.com</a>&nbsp;·&nbsp;Phone: <a href="tel:+35796233707">+357 96 233 707</a></p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> Andreas Kaili</span><span>Made as a personal portfolio.</span></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
